@@ -10,7 +10,8 @@
      per role. Nothing is lost — content/ still holds the full text, and the
      editor at / shows all of it. Set this to false for the complete version. */
   const ONE_PAGE = true;
-  const MAX_HIGHLIGHTS = 3;
+  const MAX_HIGHLIGHTS = 2;      // the two most recent roles
+  const MAX_HIGHLIGHTS_OLDER = 1; // every role after them
 
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) =>
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -128,6 +129,7 @@
       return {
         name: field('name'),
         when: field('when'),
+        summary: field('summary'),
         blurb: blurb ? quoted(blurb[1]).join('') : '',
         stack: stack ? quoted(stack[1]) : [],
       };
@@ -171,7 +173,8 @@
   }
 
   function experienceHTML(roles) {
-    return roles.map((role) => `
+    const keep = (i) => (i < 2 ? MAX_HIGHLIGHTS : MAX_HIGHLIGHTS_OLDER);
+    return roles.map((role, i) => `
       <article class="entry">
         <div class="entry-head">
           <h3>${esc(role.role)} <span class="at">·</span> <span class="org">${esc(role.company)}</span></h3>
@@ -179,7 +182,7 @@
         </div>
         <p class="sub">${[role.type, role.location, role.focus].filter(Boolean)
           .map(esc).join('<span class="dot">·</span>')}</p>
-        <ul>${(ONE_PAGE ? (role.highlights || []).slice(0, MAX_HIGHLIGHTS) : (role.highlights || []))
+        <ul>${(ONE_PAGE ? (role.highlights || []).slice(0, keep(i)) : (role.highlights || []))
           .map((h) => `<li>${esc(h)}</li>`).join('')}</ul>
       </article>`).join('');
   }
@@ -191,8 +194,8 @@
           <h3>${esc(p.name)}</h3>
           <span class="when">${esc(p.when)}</span>
         </div>
-        <p class="body">${esc(p.blurb)}</p>
-        ${p.stack.length ? `<p class="stack">${esc(p.stack.join(' · '))}</p>` : ''}
+        <p class="body">${esc(ONE_PAGE && p.summary ? p.summary : p.blurb)}</p>
+        ${p.stack.length && !(ONE_PAGE && p.summary) ? `<p class="stack">${esc(p.stack.join(' · '))}</p>` : ''}
       </article>`).join('');
   }
 
@@ -242,17 +245,25 @@
     // their own page rather than pushing the CV onto a second, ragged one.
     const cv = [
       masthead(profile),
-      section('Summary', `<div class="prose">${markdown(about_.lead)}${
-        ONE_PAGE ? '' : markdown(about_['what i do'] || '')}</div>`),
+      // The one-page cut skips the summary: the roles and projects say it.
+      ONE_PAGE ? '' : section('Summary', `<div class="prose">${markdown(about_.lead)}${
+        markdown(about_['what i do'] || '')}</div>`),
       section('Experience', experienceHTML(experience)),
       section('Projects', projectsHTML(parseProjects(projectSrc))),
       section('Skills', skillsHTML(skills)),
-      section('Education', `<div class="prose">${markdown(schooling || '')}</div>`),
-      section('Certifications', certificates
-        ? `<div class="prose">${markdown(stripHeading(certificates))}</div>` : ''),
+      // One page: certifications sit under Education as a run-in line.
+      ONE_PAGE
+        ? section(certificates ? 'Education & Certifications' : 'Education',
+          `<div class="prose edu">${markdown(schooling || '')}${certificates
+            ? `<div class="certs"><h3>Certifications</h3>${markdown(stripHeading(certificates))}</div>`
+            : ''}</div>`)
+        : section('Education', `<div class="prose edu">${markdown(schooling || '')}</div>`),
+      ONE_PAGE ? '' : section('Certifications', certificates
+        ? `<div class="prose certs">${markdown(stripHeading(certificates))}</div>` : ''),
     ].join('\n');
 
-    const studies = cases
+    // The one-page cut leaves the case studies to the editor.
+    const studies = cases && !ONE_PAGE
       ? `<article class="sheet">${section('Case studies', caseStudiesHTML(cases))}${colophon}</article>`
       : '';
 

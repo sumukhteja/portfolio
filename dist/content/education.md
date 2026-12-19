@@ -12,7 +12,5 @@ Grade: **94.4%**
 
 # Certifications
 
-- **AWS Certified Solutions Architect – Associate (SAA-C03)** — 2026
-- **Machine Learning Specialization** — Stanford Online (Coursera)
-- **AI Agents Fundamentals** — Hugging Face
-- **Azure AI Fundamentals (AI-900)** — Microsoft, Jan 2023
+- **Cloud Computing 101** — Amazon Web Services (AWS), May 2026
+- **Azure AI Fundamentals** — Microsoft, Jan 2023 (Credential ID I571-7218)

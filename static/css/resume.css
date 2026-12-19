@@ -221,10 +221,10 @@ h2 {
 
 /* ── print: this is the document ────────────────────────────────────────── */
 
-@page { size: letter; margin: 0.6in; }
+@page { size: letter; margin: 0.36in 0.5in; }
 
 @media print {
-  body { background: #fff; padding: 0; font-size: 9.9pt; line-height: 1.3; }
+  body { background: #fff; padding: 0; font-size: 9.3pt; line-height: 1.22; }
   .toolbar, .colophon { display: none; }
   .pages { width: auto; }
   .sheet {
@@ -237,6 +237,26 @@ h2 {
   }
   .sheet + .sheet { break-before: page; }
   .masthead h1 { font-size: 20pt; }
-  section { margin-top: 10px; }
+  /* A letter page is narrower than the 8.9in screen breakpoint, so undo the
+     phone layout here: dates back beside titles, skills back in two columns. */
+  .entry-head { display: flex; }
+  .when { display: inline; }
+  .skills { grid-template-columns: 1.42in 1fr; gap: 1px 10px; }
+  .skills dd { margin-bottom: 0; }
+  /* Degree and school on one line each. */
+  .edu h2, .edu h3 { float: left; clear: left; margin: 0 8px 0 0; font-size: inherit; line-height: inherit; }
+  .edu p { margin: 0 0 1px; }
+  /* Tighter rhythm so the whole résumé holds to one page. */
+  section { margin-top: 5px; }
+  h2 { margin-bottom: 3px; }
+  .entry { margin-bottom: 5px; }
+  .entry-head h3 { font-size: 10.5pt; }
+  .masthead { margin-bottom: 8px; }
+  .meta { margin-top: 3px; }
+  /* Certifications run on together instead of one bullet each. */
+  .certs ul { padding-left: 0; margin: 0; }
+  .certs { hyphens: manual; }
+  .certs li { display: inline; margin: 0; }
+  .certs li + li::before { content: "·"; margin: 0 8px; color: #999; }
   a { text-decoration: none; }
 }

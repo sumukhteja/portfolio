@@ -103,7 +103,7 @@ window.Terminal = (() => {
     write();
     await pause(260);
 
-    await typeLine([profile.title || 'Backend Engineer',
+    await typeLine([profile.title || 'AI Engineer',
                     profile.location || 'Hyderabad, India'].join(' — '), 'muted', 12);
     await typeLine('Open to work, looking for my next role.', 'ok', 13);
     write();

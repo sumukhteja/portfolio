@@ -1,17 +1,48 @@
 [
   {
-    "role": "Cloud Engineer",
+    "role": "Solutions Architect",
+    "company": "Stealth Startup",
+    "type": "Full-time",
+    "location": "Hyderabad, Telangana, India · Hybrid",
+    "start": "2023-05",
+    "end": "present",
+    "duration": "3 yrs 8 mos",
+    "focus": "Python, AWS, ML & AI pipelines",
+    "highlights": [
+      "Key role in building a serverless edtech platform on AWS, working on the CloudFront fronted S3 website (React.js) and Python Lambda backend behind API Gateway HTTP APIs. I also helped define the infrastructure as code with CloudFormation.",
+      "Led the authentication setup, integrating Google OAuth and email sign-in through Cognito User Pools and Identity Pools for secure, per-user access to S3. I also configured Amazon SES for transactional emails.",
+      "Contributed to a scalable, cost-efficient data layer using RDS Postgres with RDS Proxy and read replicas, alongside DynamoDB for fast lookups. I helped cut compute costs by moving background workloads to EC2 Spot Instances."
+    ]
+  },
+  {
+    "role": "Machine Learning Engineer",
+    "company": "Creative Maximus Studios",
+    "type": "Freelance",
+    "location": "Hyderabad · Hybrid",
+    "start": "2026-10",
+    "end": "2026-10",
+    "duration": "1 mo",
+    "focus": "PyTorch, Transformers, Apple MLX",
+    "highlights": [
+      "Built an AI pipeline for a Telugu feature film, combining a Telugu fine-tuned ASR Model, stock Whisper for English dialogue and dialogue isolation. All run locally on a 16 gb Unified memory Macbook air.",
+      "Converted the fine-tuned model to Apple MLX for about 7x faster inference, cutting a full pass of the film from about 2.5 hours to about 25 minutes.",
+      "Produced Telugu and English subtitles to Netflix and Prime Video standards, with a master designed for fast Hindi, Tamil and dubbing-script versions."
+    ]
+  },
+  {
+    "role": "Solutions Architect",
     "company": "All Kind Studio",
     "type": "Freelance",
     "location": "Greater Hyderabad Area · Remote",
-    "start": "2026-08",
+    "start": "2026-06",
     "end": "2026-09",
-    "duration": "2 mos",
-    "focus": "AWS, OAuth",
+    "duration": "4 mos",
+    "focus": "Three.js, Supabase, Cloudflare, Razorpay",
     "highlights": [
-      "Built and deployed a serverless web app on AWS (Cognito, Lambda, API Gateway, S3, CloudFront) to manage pottery classes, enrolments, and student progress — full infrastructure defined as code with CloudFormation.",
-      "Integrated Google OAuth sign-in with AWS Cognito, giving students one-click login alongside email sign-up with admin roles and per-user access to S3 bucket so photos and data stay private to each account (Cognito User Pool).",
-      "Added a community feed for students to share work and comment, with S3-backed media and moderation tools for the studio team."
+      "Architected and shipped the full platform for a Hyderabad ceramics studio: a Vite and JavaScript site on Cloudflare Pages with an interactive Three.js pottery wheel artifact on the home page.",
+      "Integrated Razorpay payments for courses, taster workshops and day passes, and set up custom-domain email with Cloudflare Email Routing and Resend.",
+      "Built member and staff accounts on Supabase Auth with email sign-in, confirmation codes and roles, secured with Postgres row-level security so each user sees only their own data.",
+      "Designed an hourly wheel and table booking system in Postgres that works around classes and events, prevents double-bookings at the database level and sends instant confirmations via Resend."
     ]
   },
   {
@@ -20,12 +51,13 @@
     "type": "Freelance",
     "location": "Greater Hyderabad Area · Remote",
     "start": "2025-09",
-    "end": "2025-09",
-    "duration": "1 mo",
-    "focus": "AWS Lambda, Cloudflare Pages, Python",
+    "end": "2025-10",
+    "duration": "2 mos",
+    "focus": "Python, Cloudflare, Render",
     "highlights": [
-      "Built a full-stack document extraction tool automating extraction of line items, pricing, delivery locations and HSN codes from PO PDFs, replacing manual data entry.",
-      "Deployed the frontend on Cloudflare Pages and the backend on Lambda behind API Gateway, configuring CORS policies and environment-based API URL management."
+      "Built a full-stack purchase order processing tool that turns batches of PO PDFs into structured CSV data, with a drag-and-drop web app on Cloudflare Pages and a Python API on Render.",
+      "Stored the extracted line items in a Cloudflare D1 database, giving the team one central place to query orders across files.",
+      "Generated Excel delivery planners with location-wise schedules and procurement analytics, plus one-click CSV and ZIP downloads that work with Excel, Power BI and ERP systems."
     ]
   },
   {
