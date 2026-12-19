@@ -37,9 +37,9 @@
     "start": "2026-06",
     "end": "2026-09",
     "duration": "4 mos",
-    "focus": "Three.js, Supabase, Cloudflare, Razorpay",
+    "focus": "Three.js, Supabase, Razorpay, Resend, Cloudflare",
     "highlights": [
-      "Architected and shipped the full platform for a Hyderabad ceramics studio: a Vite and JavaScript site on Cloudflare Pages with an interactive Three.js pottery wheel artifact on the home page.",
+      "Architected and shipped the full platform for a Hyderabad ceramics studio: a Three.js frontend on Cloudflare Pages, Supabase Auth and Postgres for member and staff accounts, Razorpay payments for courses and day passes, and Resend for booking confirmations and custom-domain email.",
       "Integrated Razorpay payments for courses, taster workshops and day passes, and set up custom-domain email with Cloudflare Email Routing and Resend.",
       "Built member and staff accounts on Supabase Auth with email sign-in, confirmation codes and roles, secured with Postgres row-level security so each user sees only their own data.",
       "Designed an hourly wheel and table booking system in Postgres that works around classes and events, prevents double-bookings at the database level and sends instant confirmations via Resend."
