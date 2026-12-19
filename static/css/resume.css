@@ -111,7 +111,7 @@ h2 {
 
 /* ── entries ────────────────────────────────────────────────────────────── */
 
-.entry { margin-bottom: 8px; break-inside: avoid; }
+.entry { margin-bottom: 1.4em; margin-bottom: 1lh; break-inside: avoid; }
 .entry:last-child { margin-bottom: 0; }
 
 .entry-head {
@@ -224,10 +224,10 @@ h2 {
 
 /* ── print: this is the document ────────────────────────────────────────── */
 
-@page { size: letter; margin: 0.36in 0.5in; }
+@page { size: letter; margin: 0.3in 0.5in; }
 
 @media print {
-  body { background: #fff; padding: 0; font-size: 9.3pt; line-height: 1.22; }
+  body { background: #fff; padding: 0; font-size: 9pt; line-height: 1.17; }
   .toolbar, .colophon { display: none; }
   .pages { width: auto; }
   .sheet {
@@ -250,11 +250,11 @@ h2 {
   .edu h2, .edu h3 { float: left; clear: left; margin: 0 8px 0 0; font-size: inherit; line-height: inherit; }
   .edu p { margin: 0 0 1px; }
   /* Tighter rhythm so the whole résumé holds to one page. */
-  section { margin-top: 5px; }
+  section { margin-top: 3px; }
   h2 { margin-bottom: 3px; }
-  .entry { margin-bottom: 5px; }
+  .entry { margin-bottom: 1.17em; margin-bottom: 1lh; }
   .entry-head h3 { font-size: 10.5pt; }
-  .masthead { margin-bottom: 8px; }
+  .masthead { margin-bottom: 4px; }
   .meta { margin-top: 3px; }
   /* Certifications run on together instead of one bullet each. */
   .certs ul { padding-left: 0; margin: 0; }

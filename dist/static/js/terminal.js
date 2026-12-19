@@ -99,7 +99,7 @@ window.Terminal = (() => {
     const short = full.split(/\s+/).slice(0, 2).join(' ');
 
     await pause(220);
-    await typeLine(`Hi, I'm ${short}.`, 'hd', 42);
+    await typeLine(`Hi, I'm ${short}. Nice to meet you.`, 'hd', 42);
     write();
     await pause(260);
 
@@ -184,7 +184,10 @@ window.Terminal = (() => {
         body: JSON.stringify({ cmd }),
       });
       const data = await res.json();
-      for (const l of data.lines || []) write(l.text, l.cls || '', l.href);
+      for (const l of data.lines || []) {
+        if (l.html) writeHTML(l.html, l.cls || '');
+        else write(l.text, l.cls || '', l.href);
+      }
       if ((data.lines || []).length) write();
     } catch (err) {
       write('Could not reach the server: ' + err.message, 'err');

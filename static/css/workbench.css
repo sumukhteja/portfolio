@@ -671,6 +671,19 @@ body.resizing .editor, body.resizing .term { pointer-events: none; }
 .term-out .cmd-row::first-line { color: var(--dim); }
 .term-out .echo  { color: #fff; }
 .term-out a { color: #3b8eea; text-decoration: underline; text-underline-offset: 2px; }
+/* Read-out of experience, projects and case studies: plain reading text with
+   just enough terminal colour to stay in the room. */
+.term-out .role { color: #fff; font-weight: 700; }
+.term-out .role strong { font-weight: 700; }
+.term-out .org { color: #4fc1ff; }
+.term-out .sub { color: var(--dim); }
+.term-out .bullet { padding-left: 1.2em; text-indent: -1.2em; color: var(--text); }
+.term-out .bullet + .bullet { margin-top: .2em; }
+.term-out .sub + .muted + .bullet, .term-out .sub + .para, .term-out .muted + .bullet { margin-top: .35em; }
+.term-out .tags { margin-top: .35em; font-size: .92em; }
+.term-out .para { color: var(--text); }
+.term-out .para strong, .term-out .bullet strong { color: #fff; font-weight: 700; }
+.term-out code { color: #ce9178; }
 .term-out a:hover { color: #6cb6ff; }
 
 .term-line { display: flex; align-items: baseline; flex-wrap: wrap; }

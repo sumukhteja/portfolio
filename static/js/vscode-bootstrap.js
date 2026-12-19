@@ -22,6 +22,71 @@
   }
 
   const line = (text, cls = '', href = null) => ({ text, cls, href });
+  /** A line that carries its own markup; every value in it is escaped first. */
+  const rich = (html, cls = '') => ({ text: '', html, cls });
+
+  const mdInline = (text) => esc(text)
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/(^|[^*])\*([^*\s][^*]*)\*/g, '$1<em>$2</em>')
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+
+  const domain = (url) => String(url).replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+  const siteLink = (url) => url
+    ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(domain(url))}</a>` : '';
+
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function prettyDate(value) {
+    if (!value || value === 'present') return 'Present';
+    const [year, month] = String(value).split('-');
+    return month ? `${MONTHS[+month - 1]} ${year}` : String(value);
+  }
+
+  /** Markdown as reading text: headings bold, paragraphs reflowed, no markers left. */
+  function renderMarkdown(src) {
+    const out = [];
+    let para = [];
+    const space = () => { if (out.length && !(out[out.length - 1].text === '' && !out[out.length - 1].html)) out.push(line()); };
+    const flush = () => {
+      if (!para.length) return;
+      space();
+      out.push(rich(mdInline(para.join(' ')), 'para'));
+      para = [];
+    };
+    for (const raw of String(src || '').replace(/\r/g, '').split('\n')) {
+      const row = raw.trim();
+      if (!row) { flush(); continue; }
+      const heading = row.match(/^(#{1,6})\s+(.*)$/);
+      if (heading) {
+        flush(); space();
+        out.push(rich(mdInline(heading[2]), heading[1].length === 1 ? 'hd' : 'role'));
+        continue;
+      }
+      if (/^(-{3,}|\*{3,})$/.test(row)) { flush(); space(); out.push(line('──────', 'muted')); continue; }
+      const bullet = row.match(/^(?:[-*+]|\d+\.)\s+(.*)$/);
+      if (bullet) { flush(); out.push(rich(`• ${mdInline(bullet[1])}`, 'bullet')); continue; }
+      para.push(row);
+    }
+    flush();
+    return out;
+  }
+
+  /** Pull the objects out of projects.ts without running it (same reader as the résumé). */
+  function parseProjects(source) {
+    const body = source.slice(source.indexOf('['), source.lastIndexOf(']') + 1);
+    const quoted = (str) => [...str.matchAll(/'((?:[^'\\]|\\.)*)'/g)].map((m) => m[1].replace(/\\'/g, "'"));
+    return [...body.matchAll(/\{([\s\S]*?)\n {2}\}/g)].map(([, block]) => {
+      const field = (key) => {
+        const m = block.match(new RegExp(`${key}:\\s*'((?:[^'\\\\]|\\\\.)*)'`));
+        return m ? m[1].replace(/\\'/g, "'") : '';
+      };
+      const stack = block.match(/stack:\s*\[([\s\S]*?)\]/);
+      return {
+        name: field('name'), when: field('when'), summary: field('summary'),
+        url: field('url'), stack: stack ? quoted(stack[1]) : [],
+      };
+    }).filter((p) => p.name);
+  }
 
   function requestPath(url) {
     if (typeof url === 'string') return new URL(url, window.location.href).pathname;
@@ -175,26 +240,34 @@
     const out = [];
     for (const role of parsed) {
       if (!role || typeof role !== 'object') continue;
-      const title = `${role.role || 'Role'} @ ${role.company || 'Company'}`;
-      const period = `${role.start || '---'} - ${role.end || 'present'}`;
-      out.push(line(`- ${title} (${period})`, 'hd'));
-      if (role.location) out.push(line(`  Location: ${role.location}`, 'muted'));
-      if (role.focus) out.push(line(`  Focus: ${role.focus}`, 'muted'));
+      const from = prettyDate(role.start), to = prettyDate(role.end);
+      const span = from === to ? from : `${from} – ${to}`;
+      out.push(line());
+      out.push(rich(`<strong>${esc(role.role || 'Role')}</strong>`, 'role'));
+      out.push(rich(`<span class="org">${esc(role.company || '')}</span>` +
+        (role.url ? `  ${siteLink(role.url)}` : ''), 'sub'));
+      out.push(line(role.duration ? `${span} · ${role.duration}` : span, 'muted'));
       if (Array.isArray(role.highlights)) {
-        role.highlights.slice(0, 3).forEach((item) => out.push(line(`  • ${item}`)));
+        role.highlights.slice(0, 3).forEach((item) => out.push(rich(`• ${esc(item)}`, 'bullet')));
       }
+      if (role.focus) out.push(line(role.focus, 'kv tags'));
     }
     return out;
   }
 
-  function describeProjects(lines) {
-    const rows = lines
-      .replace(/\r/g, '')
-      .split('\n')
-      .map((r) => r.trimEnd())
-      .filter((r) => r && !r.startsWith('//'));
-    if (!rows.length) return [line('projects: no content found', 'muted')];
-    return [line('projects', 'hd'), ...rows.slice(0, 40).map((r) => line(r))];
+  function describeProjects(source) {
+    const projects = parseProjects(source);
+    if (!projects.length) return [line('projects: no content found', 'muted')];
+    const out = [];
+    for (const p of projects) {
+      out.push(line());
+      out.push(rich(`<strong>${esc(p.name)}</strong>`, 'role'));
+      const meta = [p.url && siteLink(p.url), p.when && esc(p.when)].filter(Boolean);
+      if (meta.length) out.push(rich(meta.join('  ·  '), 'sub muted'));
+      if (p.summary) out.push(rich(esc(p.summary), 'para'));
+      if (p.stack.length) out.push(line(p.stack.join(' · '), 'kv tags'));
+    }
+    return out;
   }
 
   function runStaticCommand(cmd) {
@@ -217,7 +290,7 @@
         line('  skills          list groups from skills.json'),
         line('  contact         show contact details'),
         line('  clear           clear terminal'),
-        line('  casestudies     open case-studies.md'),
+        line('  casestudies     read the case studies'),
         line('  curl <path>     hit the local API, e.g. curl /api/health'),
         line('  teja            open the résumé in a new tab'),
       ];
@@ -233,14 +306,14 @@
     if (name === 'cat' || name === 'less' || name === 'more') {
       const target = resolveFile(args[0]);
       if (!target) return [line(`cat: ${args[0]}: No such file`, 'err')];
+      if (/\.md$/i.test(target.name)) return renderMarkdown(target.content);
       return target.content.replace(/\n$/, '').split('\n').map((row) => line(row));
     }
 
     if (name === 'casestudies' || name === 'cases') {
       const target = resolveFile('case-studies.md');
       if (!target) return [line('casestudies: case-studies.md missing', 'err')];
-      if (window.Terminal?.hooks?.openFile) window.Terminal.hooks.openFile(target.path);
-      return [line('Opened case-studies.md in editor.', 'ok')];
+      return renderMarkdown(target.content);
     }
 
     if (name === 'open' || name === 'code') {
@@ -265,7 +338,7 @@
     if (name === 'projects') {
       const file = resolveFile('projects.ts');
       if (!file) return [line('projects: projects.ts missing', 'err')];
-      return describeProjects(file.content);
+      return [line('Projects', 'hd'), ...describeProjects(file.content)];
     }
 
     if (name === 'skills') {
@@ -277,7 +350,7 @@
     if (name === 'experience') {
       const file = resolveFile('experience.json');
       if (!file) return [line('experience: experience.json missing', 'err')];
-      return [line('experience', 'hd'), ...describeExperience(file.content)];
+      return [line('Experience', 'hd'), ...describeExperience(file.content)];
     }
 
     if (name === 'contact') {
