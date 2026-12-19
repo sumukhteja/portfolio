@@ -1,5 +1,6 @@
 export interface Project {
   name: string;
+  url?: string;
   summary: string;
   blurb: string;
   stack: string[];
@@ -9,7 +10,8 @@ export interface Project {
 export const projects: Project[] = [
   {
     name: 'Lipi Studio: live AI subtitle product',
-    summary: 'Upload a clip, get editable Hindi or Telugu and English subtitles in minutes: GPU speech models on RunPod serverless, LLM correction and translation, Cloudflare Workers, Workflows and R2 at the core. Live beta at lipistudio.pages.dev.',
+    url: 'https://lipistudio.pages.dev',
+    summary: 'Upload a clip, get editable Hindi or Telugu and English subtitles in minutes: GPU speech models on RunPod serverless, LLM correction and translation, Cloudflare Workers, Workflows and R2 at the core.',
     blurb:
       'A friend needed quick, accurate Hindi and Telugu subtitles, plus a natural ' +
       'English version, for a two-hour feature film, and the usual tools were slow ' +
@@ -27,6 +29,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Acharya: RAG-backed LLM for UPSC aspirants',
+    url: 'https://private-ai-chat.pages.dev',
     summary: 'Private UPSC tutor: Qwen 27B on Workers AI cites a 33k-passage Vectorize knowledge base; LangGraph loops drop weak sources, re-search when nothing fits and fact-check every quiz question; D1 turns missed ones into revision quizzes.',
     blurb:
       'A private AI tutor for UPSC civil services preparation on Cloudflare: Pages ' +
@@ -39,7 +42,7 @@ export const projects: Project[] = [
       'All model calls go through AI Gateway with a daily spend cap, D1 tracks daily ' +
       'usage, and Queues run follow-up questions in order.',
     stack: ['Workers AI', 'Qwen 27B', 'Vectorize', 'LangGraph', 'Pages Functions', 'D1', 'AI Gateway', 'Queues'],
-    when: 'Aug – Sep 2026',
+    when: 'Live beta',
   },
   {
     name: 'BSE/NSE Announcement Alerts: AWS serverless pipeline',

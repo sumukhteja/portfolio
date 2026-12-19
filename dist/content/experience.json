@@ -43,7 +43,8 @@
       "Integrated Razorpay payments for courses, taster workshops and day passes, and set up custom-domain email with Cloudflare Email Routing and Resend.",
       "Built member and staff accounts on Supabase Auth with email sign-in, confirmation codes and roles, secured with Postgres row-level security so each user sees only their own data.",
       "Designed an hourly wheel and table booking system in Postgres that works around classes and events, prevents double-bookings at the database level and sends instant confirmations via Resend."
-    ]
+    ],
+    "url": "https://allkind.studio"
   },
   {
     "role": "Automation Engineer",

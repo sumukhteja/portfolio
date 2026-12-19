@@ -130,6 +130,7 @@
         name: field('name'),
         when: field('when'),
         summary: field('summary'),
+        url: field('url'),
         blurb: blurb ? quoted(blurb[1]).join('') : '',
         stack: stack ? quoted(stack[1]) : [],
       };
@@ -172,12 +173,18 @@
       </header>`;
   }
 
+  // A live site shown by its bare domain after the title, and clickable.
+  const siteLink = (url) => url
+    ? ` <span class="at">·</span> <a class="site" href="${esc(url)}" rel="noopener">${
+      esc(String(url).replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}</a>`
+    : '';
+
   function experienceHTML(roles) {
     const keep = (i) => (i < 2 ? MAX_HIGHLIGHTS : MAX_HIGHLIGHTS_OLDER);
     return roles.map((role, i) => `
       <article class="entry">
         <div class="entry-head">
-          <h3>${esc(role.role)} <span class="at">·</span> <span class="org">${esc(role.company)}</span></h3>
+          <h3>${esc(role.role)} <span class="at">·</span> <span class="org">${esc(role.company)}</span>${siteLink(role.url)}</h3>
           <span class="when">${esc(dateRange(role))}</span>
         </div>
         <p class="sub">${[role.type, role.location, role.focus].filter(Boolean)
@@ -191,7 +198,7 @@
     return projects.map((p) => `
       <article class="entry">
         <div class="entry-head">
-          <h3>${esc(p.name)}</h3>
+          <h3>${esc(p.name)}${siteLink(p.url)}</h3>
           <span class="when">${esc(p.when)}</span>
         </div>
         <p class="body">${esc(ONE_PAGE && p.summary ? p.summary : p.blurb)}</p>
